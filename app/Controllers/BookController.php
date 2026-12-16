@@ -25,6 +25,7 @@ class BookController extends BaseController
             'price'=>$this->request->getPost('price'),
             'published_year'=>$this->request->getPost('published_year'),
         ];
-        book->
+        $book->insert($data);
+        return redirect()->to('/book');
     }
 }
