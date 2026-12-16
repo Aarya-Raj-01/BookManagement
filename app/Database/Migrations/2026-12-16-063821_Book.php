@@ -11,7 +11,7 @@ class Book extends Migration
        $this->forge->addField([
         "id"=>[
             "type"=>"INT",
-            "auto-increment"=> true;
+            "auto-increment"=>true
         ],
         "title"=>[
             "type"=> "VARCHAR",
@@ -24,12 +24,23 @@ class Book extends Migration
         "isbn"=>[
             "type"=> "VARCHAR",
             "constraint"=>50,
+            "null"=> false
         ],
-        "price",
-        "published_year",
-        "created_at",
-        "updated_at"
-       ])
+        "price"=>[
+            "type"=> "DECIMAL",
+            "constraint"=>(10.2),
+            "null"=> false
+        ],
+        "published_year"=>[
+            "type"=> "INT",
+            "null"=> false
+        ],
+        "created_at datetime default current_timestamp",
+        "updated_at datetime default current_timestamp"
+       ]);
+
+        $this->forge->addPrimaryKey('id',true);
+        $this->forge->createTable("Books");
     }
 
     public function down()
