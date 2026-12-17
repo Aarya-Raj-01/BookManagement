@@ -23,36 +23,38 @@
                     </div>
 
                     <div class="card-body">
-                        <form action="<?= base_url('save')?>" method="post"></form>
+
+                      <form action="<?= base_url('save')?>" method="post">
+                        <?= csrf_field() ?>
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group mb-3">
                                     <label>Title</label>
-                                    <input type="" name ="title" class="form control" placeholder="Title of the Book">
+                                    <input type="text" name ="title" class="form control" placeholder="Title of the Book" required>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group mb-3">
                                     <label>Author</label>
-                                    <input type="" name="author" class="form control" placeholder="Author of the book">
+                                    <input type="text" name="author" class="form control" placeholder="Author of the book" required>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group mb-3">
                                     <label>ISBN</label>
-                                    <input type="" name = "isbn" class="form control" placeholder="Enter the isbn number">
+                                    <input type="text" name = "isbn" class="form control" placeholder="Enter the isbn number" required>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group mb-3">
                                     <label>Price</label>
-                                    <input type="" name ="price" class="form control" placeholder="Enter the price of book">
+                                    <input type="number" name ="price" class="form control" placeholder="Enter the price of book" required>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group mb-3">
                                     <label>Year of publication</label>
-                                    <input type="" name="published_year" class="form control" placeholder="Enter Year of Publication">
+                                    <input type="number" name="published_year" class="form control" placeholder="Enter Year of Publication" required>
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -62,7 +64,9 @@
                             </div>
                             
                             </div>
+                           
                         </div>
+                     </form>
                     </div>
 
                 </div>
