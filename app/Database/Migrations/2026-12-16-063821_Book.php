@@ -10,6 +10,7 @@ class Book extends Migration
     {
         $this->forge->addField([
             'id' => [
+                
                 'type'           => 'INT',
                 'constraint'     => 11,
                 'unsigned'       => true,
