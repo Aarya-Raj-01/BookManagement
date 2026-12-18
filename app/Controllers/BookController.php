@@ -23,11 +23,11 @@ class BookController extends BaseController
     public function store()
 {
     $rules = [
-        'title'          => 'required|min_length[3]',
-        'author'         => 'required|min_length[2]',
-        'isbn'           => 'required|numeric|exact_length[11]',
-        'price'          => 'required|numeric|greater_than[0]',
-        'published_year' => 'required|exact_length[4]|numeric',
+        'title' => 'required|regex_match[/^[a-zA-Z\s\p{P}\p{S}]+$/u]|max_length[255]',
+        'author' => 'required|regex_match[/^[a-zA-Z\s\p{P}\p{S}]+$/u]|max_length[150]',
+        'isbn' => 'required|regex_match[/^[0-9]{10}([0-9]{3})?$/]|is_unique[books.isbn]',
+        'price' => 'required|numeric|greater_than[0]',
+        'published_year' => 'required|greater_than_equal_to[' . 1965 . ']|less_than_equal_to[' . date('Y') . ']'
     ];
 
    if (!$this->validate($rules)) {
@@ -65,20 +65,24 @@ class BookController extends BaseController
     $book = new BookModel();
 
     $rules = [
-        'title' => 'required|min_length[3]|max_length[255]',
-        'author' => 'required|min_length[2]|max_length[150]',
-        'isbn' => 'required|regex_match[/^[0-9]{10}([0-9]{3})?$/]',
-        'price' => 'required|numeric|greater_than[0]',
-        'published_year' => 'required|integer|exact_length[4]|greater_than_equal_to[1000]|less_than_equal_to[' . date('Y') . ']'
-    ];
+    'title'          => 'required|regex_match[/^[a-zA-Z\s\p{P}\p{S}]+$/u]|max_length[255]',
+    'author'         => 'required|regex_match[/^[a-zA-Z\s\p{P}\p{S}]+$/u]|max_length[150]',
+    'price'          => 'required|numeric|greater_than[0]',
+    'published_year' => 'required|greater_than_equal_to[1965]|less_than_equal_to[' . date('Y') . ']',
+];
 
-    if (!$this->validate($rules)) {
-        return view('edit', [
-            'book' => $book->find($id),
-            'validation' => $this->validator,
-            'formData' => $this->request->getPost()
-        ]);
-    }
+            if (empty($id)) {
+                $rules['isbn'] = 'required|regex_match[/^[0-9]{10}([0-9]{3})?$/]|is_unique[books.isbn]';
+            }
+
+
+            if (!$this->validate($rules)) {
+                return view('edit', [
+                    'book' => $book->find($id),
+                    'validation' => $this->validator,
+                    'formData' => $this->request->getPost()
+                ]);
+            }
 
     $data = [
         'title' => $this->request->getPost('title'),

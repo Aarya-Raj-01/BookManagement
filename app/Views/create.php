@@ -109,11 +109,11 @@
                             <div class="mb-4">
                                 <label class="form-label fw-semibold">Published Year</label>
 
-                                <input type="number" name="published_year"
-                                    min="1000" max="<?= date('Y') ?>"
+                                <input type="year" name="published_year"
+                                    min="1965" max="<?= date('Y') ?>"
                                     class="form-control <?= isset($validation) && $validation->hasError('published_year') ? 'is-invalid' : '' ?>"
                                     value="<?= esc(old('published_year', $formData['published_year'] ?? '')) ?>"
-                                    placeholder="Enter publication year">
+                                    placeholder="Enter publication year" >
 
                                 <?php if (isset($validation) && $validation->hasError('published_year')): ?>
                                     <div class="text-danger small mt-1">

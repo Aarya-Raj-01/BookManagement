@@ -130,7 +130,7 @@ setTimeout(function() {
 
                               <?php endif; ?>
                             </tbody>
-                               
+                          <tfooter>
                         </table>
                     </div>
 
